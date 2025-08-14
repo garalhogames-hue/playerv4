@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<!-- saved from url=(0031)https://hlive.ovh/painel/inicio -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta http-equiv="cache-control" content="max-age=0">
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="expires" content="0">
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT">
+    <meta http-equiv="pragma" content="no-cache">
+    
+    <!--<base href="/painel/">--><base href=".">
+    <title>Radio Habblive - Gerenciador de conteúdo</title>
+    <link rel="shortcut icon" type="image/png" href="https://hlive.ovh/painel/favicon-new.png?1">
+    
+    <!-- Tailwind CSS -->
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/saved_resource"></script>
+    
+    <!-- Mantener librerías originales -->
+    <link rel="stylesheet" href="./Radio Habblive - Gerenciador de conteúdo_files/jquery-ui.css">
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/jquery.js.download"></script>
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/jquery.min.js.download"></script>
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/jquery-ui.js.download"></script>
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/sweetalert.min.js.download"></script>
+    <link rel="stylesheet" type="text/css" href="./Radio Habblive - Gerenciador de conteúdo_files/sweetalert.css">
+    <link rel="stylesheet" type="text/css" href="./Radio Habblive - Gerenciador de conteúdo_files/font-awesome.min.css">
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/ckeditor.js.download"></script><style>.cke{visibility:hidden;}</style>
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/jquery(1).js.download"></script>
+    <link rel="stylesheet" href="./Radio Habblive - Gerenciador de conteúdo_files/fullcalendar.css">
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/jquery.min(1).js.download"></script>
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/moment.min.js.download"></script>
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/fullcalendar.js.download"></script>
+    <script src="./Radio Habblive - Gerenciador de conteúdo_files/pt-br.js.download"></script>
+	
+    
+    <script>
+    $(function() {
+        $('#nav .menu > li > a').click(function(){
+            var submenu = $(this).next('ul.submenu');
+            $('.submenu').not(submenu).slideUp('slow');
+            $(submenu).slideToggle('slow');
+        });
+    });
+    </script>
+    
+    <style>
+        /* Dark Theme Base */
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%) !important;
+            color: #f8fafc;
+        }
+        
+        /* Layout principal corregido */
+        .fixar {
+            position: fixed;
+        }
+        
+        .scroll {
+            overflow-y: auto;
+        }
+        
+        /* FOOTER ARREGLADO - Ya no es absolute */
+        .footer {
+            margin-top: auto; /* Empuja el footer hacia abajo */
+        }
+        
+        /* Estructura del sidebar corregida */
+        #left {
+            display: flex;
+            flex-direction: column;
+            height: 100vh; /* Altura completa de la pantalla */
+            background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+            border-right: 1px solid #475569;
+        }
+        
+        #nav {
+            flex: 1; /* Toma todo el espacio disponible */
+            overflow-y: auto; /* Scroll si es necesario */
+        }
+        
+        /* Botones personalizados - Dark Theme */
+        #right #conteudo .button {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+        
+        #right #conteudo .button:hover {
+            background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+        
+        /* Directorio header styling - Dark Theme */
+        #diretorio {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+            color: white !important;
+            padding: 15px 20px !important;
+            font-weight: 600 !important;
+            font-size: 16px !important;
+            border-radius: 12px !important;
+            margin-bottom: 20px !important;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.25) !important;
+        }
+        
+        /* Avisos styling - Dark Theme Compacto y moderno */
+        #avisos {
+            background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid #475569;
+        }
+        
+        #avisos #title {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.2);
+        }
+        
+        #avisos #title:hover {
+            background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%);
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+        }
+        
+        #avisos #title::after {
+            content: "📢";
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            filter: brightness(1.2);
+        }
+        
+        #avisos.collapsed #title::after {
+            transform: rotate(180deg);
+        }
+        
+        #avisos-content {
+            max-height: 400px;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+        
+        #avisos.collapsed #avisos-content {
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        #avisos #aviso {
+            border-bottom: 1px solid #475569;
+            margin: 0;
+            background: rgba(30, 41, 59, 0.5);
+        }
+        
+        #avisos #aviso:last-child {
+            border-bottom: none;
+        }
+        
+        #avisos #aviso #topo {
+            background: rgba(51, 65, 85, 0.7);
+            padding: 12px 20px;
+            border-bottom: 1px solid #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        #avisos #aviso #topo .titulo {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin: 0;
+        }
+        
+        #avisos #aviso #topo #visto {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        #avisos #aviso #topo #visto .vesto {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+        }
+        
+        #avisos #aviso #topo #visto .vesto:hover {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        
+        #avisos #aviso #topo #visto .marcar {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+        
+        #avisos #aviso #topo #visto .marcar:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+        
+        #avisos #aviso #topo #visto #vistos {
+            position: absolute;
+            background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+            border: 1px solid #475569;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            margin-top: 5px;
+            min-width: 150px;
+            max-height: 150px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        #avisos #aviso #topo #visto #vistos .visto {
+            background: rgba(30, 41, 59, 0.8) !important;
+            color: #f1f5f9;
+            padding: 8px 12px;
+            border-bottom: 1px solid #475569;
+            font-size: 12px;
+            transition: background-color 0.2s ease;
+        }
+        
+        #avisos #aviso #topo #visto #vistos .visto:last-child {
+            border-bottom: none;
+        }
+        
+        #avisos #aviso #topo #visto #vistos .visto:hover {
+            background: rgba(51, 65, 85, 0.9) !important;
+        }
+        
+        #avisos #aviso .texxto {
+            padding: 20px 24px;
+            color: #e2e8f0;
+            line-height: 1.6;
+            font-size: 14px;
+            background: rgba(30, 41, 59, 0.3);
+        }
+        
+        #avisos #aviso .texxto span {
+            color: #94a3b8 !important;
+            font-size: 12px !important;
+            margin-top: 12px !important;
+            padding-top: 12px !important;
+            border-top: 1px solid #475569 !important;
+        }
+        
+        /* Dashboard Stats - Dark Theme */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #6366f1;
+            transition: all 0.3s ease;
+            border: 1px solid #475569;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+        }
+        
+        .stat-card.users { border-left-color: #3b82f6; }
+        .stat-card.online { border-left-color: #10b981; }
+        .stat-card.messages { border-left-color: #f59e0b; }
+        .stat-card.activity { border-left-color: #8b5cf6; }
+        
+        .stat-card .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+        
+        .stat-card.users .stat-icon { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .stat-card.online .stat-icon { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .stat-card.messages .stat-icon { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .stat-card.activity .stat-icon { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+        
+        .stat-card .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 4px;
+        }
+        
+        .stat-card .stat-label {
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Radio Status Section - Dark Theme Versión más compacta y bonita */
+        .radio-status-section {
+            margin-bottom: 30px;
+        }
+        
+        .radio-status-card {
+            background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            border: 1px solid #475569;
+        }
+        
+        .radio-header {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+            color: white;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .radio-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .radio-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .radio-title h3 {
+            margin: 0 0 4px 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .radio-live {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .radio-live.live {
+            background: rgba(34, 197, 94, 0.9);
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+        }
+        
+        .radio-live.offline {
+            background: rgba(107, 114, 128, 0.8);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        .radio-info {
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .radio-info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 16px;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .radio-info-item:nth-child(1) {
+            border-left-color: #6366f1;
+        }
+        
+        .radio-info-item:nth-child(2) {
+            border-left-color: #8b5cf6;
+        }
+        
+        .radio-info-item:nth-child(3) {
+            border-left-color: #06b6d4;
+            grid-column: 1 / -1;
+        }
+        
+        .radio-info-item:nth-child(4) {
+            border-left-color: #10b981;
+            grid-column: 1 / -1;
+        }
+        
+        .radio-info-item:hover {
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .radio-info-label {
+            font-weight: 600;
+            color: #94a3b8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .radio-info-value {
+            color: #f1f5f9;
+            font-weight: 600;
+            font-size: 14px;
+            word-break: break-word;
+        }
+        
+        .radio-music {
+            color: #67e8f9 !important;
+            font-style: italic;
+            font-size: 13px !important;
+        }
+        
+        .radio-listeners {
+            color: #34d399 !important;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .radio-listeners::before {
+            content: "👥";
+            font-size: 16px;
+        }
+        
+        .radio-controls {
+            padding: 20px 24px;
+            background: rgba(30, 41, 59, 0.5);
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .radio-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .listen-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .listen-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+        
+        .refresh-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+        }
+        
+        .refresh-btn:hover {
+            background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+        
+        /* Efectos especiales - Dark Theme */
+        .radio-status-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Responsive para radio */
+        @media (max-width: 768px) {
+            .radio-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+                padding: 20px;
+            }
+            
+            .radio-info {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 12px;
+            }
+            
+            .radio-info-item:nth-child(3),
+            .radio-info-item:nth-child(4) {
+                grid-column: 1;
+            }
+            
+            .radio-controls {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            .radio-btn {
+                justify-content: center;
+            }
+        }
+        
+        /* Animación de carga para los datos */
+        .radio-info-value {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Welcome section - Dark Theme */
+        .welcome-section {
+            background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid #475569;
+        }
+        
+        .welcome-section h2 {
+            color: #f8fafc;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .welcome-section p {
+            color: #cbd5e1;
+            font-size: 16px;
+            margin: 0;
+        }
+        
+        /* Responsive adjustments for avisos */
+        @media (max-width: 768px) {
+            #avisos #aviso #topo {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            
+            #avisos #aviso #topo #visto {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+        
+        /* Transiciones suaves para el menú */
+        .submenu {
+            transition: all 0.3s ease;
+        }
+        
+        /* Animación de entrada */
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        #left {
+            animation: slideInLeft 0.5s ease-out;
+        }
+        
+        /* Dark Theme Sidebar Styles */
+        #left {
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Avatar Section - Dark Theme */
+        #avatar {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-bottom: 1px solid #475569;
+        }
+        
+        #avatar .w-24 {
+            border: 4px solid #4f46e5;
+            box-shadow: 0 8px 32px rgba(79, 70, 229, 0.3);
+        }
+        
+        #avatar .bg-green-400 {
+            background: #10b981 !important;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+        
+        #avatar #data span {
+            color: #f8fafc;
+        }
+        
+        #avatar .bg-gray-100 {
+            background: rgba(79, 70, 229, 0.2) !important;
+            color: #c7d2fe !important;
+            border: 1px solid rgba(79, 70, 229, 0.3);
+        }
+        
+        /* Navigation - Dark Theme */
+        #nav .menu li a {
+            color: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        #nav .menu li a:hover {
+            background: rgba(79, 70, 229, 0.2) !important;
+            color: #f1f5f9 !important;
+            border-radius: 12px;
+        }
+        
+        #nav .submenu {
+            border-left: 2px solid #475569;
+        }
+        
+        #nav .submenu li a {
+            color: #cbd5e1;
+        }
+        
+        #nav .submenu li a:hover {
+            background: rgba(79, 70, 229, 0.1) !important;
+            color: #e2e8f0 !important;
+        }
+        
+        #nav .submenu .w-2 {
+            background: #6366f1;
+        }
+        
+        /* Sair button */
+        #nav .menu li:last-child a {
+            color: #fca5a5 !important;
+        }
+        
+        #nav .menu li:last-child a:hover {
+            background: rgba(239, 68, 68, 0.2) !important;
+            color: #fecaca !important;
+        }
+        
+        /* Footer - Dark Theme */
+        #creditoss {
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid #475569;
+        }
+        
+        #creditoss .text-gray-600 {
+            color: #94a3b8 !important;
+        }
+        
+        #creditoss .text-gray-800 {
+            color: #f1f5f9 !important;
+        }
+        
+        #creditoss .text-gray-500 {
+            color: #64748b !important;
+        }
+        
+        #creditoss .text-blue-600 {
+            color: #60a5fa !important;
+        }
+        
+        #creditoss .text-blue-600:hover {
+            color: #93c5fd !important;
+        }
+        
+        /* Main Content Area - Dark Theme */
+        #right {
+            background: transparent;
+        }
+        
+        #conteudo {
+            background: transparent !important;
+        }
+        
+        /* Header/Notification Bar - Dark Theme */
+        #notificacao {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom: 1px solid #475569;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Mobile menu button - Dark Theme */
+        .mobile-menu-button {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%) !important;
+            border: 1px solid #475569;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .mobile-menu-button svg {
+            color: #f1f5f9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            #left {
+                width: 100% !important;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 50;
+            }
+            
+            #right {
+                margin-left: 0 !important;
+            }
+            
+            .mobile-menu-open #left {
+                transform: translateX(0);
+            }
+        }
+        
+        /* Glow effects para elementos interactivos */
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .glow-purple {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        .glow-green {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Scrollbar personalizado para dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%);
+        }
+        
+        /* Animaciones adicionales */
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(99, 102, 241, 0.5); }
+        }
+        
+        .animate-glow {
+            animation: glow 2s infinite;
+        }
+        
+        /* Mejoras en los inputs para dark theme */
+        input, textarea, select {
+            background: rgba(30, 41, 59, 0.8) !important;
+            border: 1px solid #475569 !important;
+            color: #f1f5f9 !important;
+            border-radius: 8px !important;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+        }
+        
+        /* Tooltips dark theme */
+        .tooltip {
+            background: rgba(15, 23, 42, 0.95) !important;
+            color: #f1f5f9 !important;
+            border: 1px solid #475569 !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-bottom-1{bottom:-0.25rem}.-right-1{right:-0.25rem}.left-4{left:1rem}.top-4{top:1rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.ml-1{margin-left:0.25rem}.ml-6{margin-left:1.5rem}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.h-2{height:0.5rem}.h-24{height:6rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-24{width:6rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-72{width:18rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.scale-150{--tw-scale-x:1.5;--tw-scale-y:1.5;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-gray-600{--tw-border-opacity:1;border-color:rgb(75 85 99 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55 / var(--tw-border-opacity, 1))}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-opacity-30{--tw-border-opacity:0.3}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-green-400{--tw-bg-opacity:1;background-color:rgb(74 222 128 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-opacity-20{--tw-bg-opacity:0.2}.bg-opacity-70{--tw-bg-opacity:0.7}.bg-center{background-position:center}.bg-no-repeat{background-repeat:no-repeat}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-4{padding-left:1rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-indigo-500:hover{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.hover\:border-red-500:hover{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.hover\:border-opacity-30:hover{--tw-border-opacity:0.3}.hover\:bg-gray-700:hover{--tw-bg-opacity:1;background-color:rgb(55 65 81 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-600:hover{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-opacity-20:hover{--tw-bg-opacity:0.2}.hover\:bg-opacity-50:hover{--tw-bg-opacity:0.5}.hover\:text-gray-200:hover{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.hover\:text-indigo-300:hover{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.hover\:text-red-300:hover{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@keyframes pulse{50%{opacity:.5}}.group:hover .group-hover\:animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.group:hover .group-hover\:text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}@media (min-width: 768px){.md\:hidden{display:none}}</style></head>
+
+<body class="bg-gray-900 font-sans antialiased" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); min-height: 100vh;">
+    
+    <!-- Mobile menu button -->
+    <button class="md:hidden fixed top-4 left-4 z-50 mobile-menu-button rounded-lg p-3 shadow-lg transition-all duration-300 hover:scale-105" onclick="document.body.classList.toggle(&#39;mobile-menu-open&#39;)">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button>
+    
+    <!-- Sidebar -->
+    <div id="left" class="fixar scroll w-72 h-full shadow-2xl border-r border-gray-700 z-40" style="margin-top: 0px !important;">
+        
+        <!-- Avatar Section -->
+        <div id="avatar" class="relative p-6 border-b border-gray-700">
+            <div class="flex flex-col items-center">
+                <div class="relative">
+                    <div class="w-24 h-24 bg-gray-800 rounded-full overflow-hidden shadow-xl border-4 border-indigo-500 glow-blue">
+                        <div class="avatar w-full h-full bg-center bg-no-repeat scale-150" style="background-image: url(&#39;https://habblive.in/imager.php?user=Michael&amp;head_direction=3&amp;action=crr=667&amp;gesture=sml&amp;headonly=1&#39;); background-size: 64px 64px; background-position: center;">
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 border-2 border-gray-800 rounded-full animate-pulse"></div>
+                </div>
+                
+                <div id="data" class="text-center mt-4">
+                    <span class="text-xl font-bold text-white block">Michael</span>
+                    <div class="text-xs text-gray-300 mt-2 space-y-1">
+                        <span class="inline-block bg-indigo-500 bg-opacity-20 text-indigo-300 px-3 py-1 rounded-full text-xs font-medium mr-1 mb-1 border border-indigo-500 border-opacity-30">Locutor</span><span class="inline-block bg-indigo-500 bg-opacity-20 text-indigo-300 px-3 py-1 rounded-full text-xs font-medium mr-1 mb-1 border border-indigo-500 border-opacity-30">Locutor Baú</span>                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div id="nav" class="py-4 flex-1">
+            <ul class="menu space-y-2 px-4">
+                <!-- Inicio -->
+                <li>
+                    <a href="https://hlive.ovh/painel/inicio" class="flex items-center px-4 py-3 text-gray-300 hover:bg-indigo-600 hover:bg-opacity-20 hover:text-white rounded-xl transition-all duration-300 group font-medium border border-transparent hover:border-indigo-500 hover:border-opacity-30">
+                        <div class="w-2 h-2 bg-indigo-500 rounded-full mr-3 group-hover:animate-pulse"></div>
+                        <span class="ml-1">Inicio</span>
+                    </a>
+                </li>
+
+                <!-- Menu dinámico -->
+                                <li>
+                    <a class="flex items-center justify-between px-4 py-3 text-gray-300 hover:bg-indigo-600 hover:bg-opacity-20 hover:text-white rounded-xl transition-all duration-300 cursor-pointer group font-medium border border-transparent hover:border-indigo-500 hover:border-opacity-30">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-purple-500 rounded-full mr-3 group-hover:animate-pulse"></div>
+                            <span class="ml-1">Meus Dados</span>
+                        </div>
+                        <i class="fa fa-chevron-down text-gray-500 text-sm group-hover:text-gray-300 transition-all duration-300"></i>
+                    </a>
+                    <ul class="submenu ml-6 mt-2 space-y-1 pl-4 border-l-2 border-gray-600" style="display: none;">
+                                                <li>
+                            <a href="https://hlive.ovh/painel/pagina/configuracoes" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:bg-opacity-50 hover:text-gray-200 rounded-lg transition-all duration-300 group">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full mr-3 group-hover:animate-pulse"></div>
+                                Configurações                            </a>
+                        </li>
+                                                <li>
+                            <a href="https://hlive.ovh/painel/pagina/minhas_advs" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:bg-opacity-50 hover:text-gray-200 rounded-lg transition-all duration-300 group">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full mr-3 group-hover:animate-pulse"></div>
+                                Meus avisos e Advertências                            </a>
+                        </li>
+                                            </ul>
+                </li>
+                                <li>
+                    <a class="flex items-center justify-between px-4 py-3 text-gray-300 hover:bg-indigo-600 hover:bg-opacity-20 hover:text-white rounded-xl transition-all duration-300 cursor-pointer group font-medium border border-transparent hover:border-indigo-500 hover:border-opacity-30">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-purple-500 rounded-full mr-3 group-hover:animate-pulse"></div>
+                            <span class="ml-1">Rádio</span>
+                        </div>
+                        <i class="fa fa-chevron-down text-gray-500 text-sm group-hover:text-gray-300 transition-all duration-300"></i>
+                    </a>
+                    <ul class="submenu ml-6 mt-2 space-y-1 pl-4 border-l-2 border-gray-600" style="display: none;">
+                                                <li>
+                            <a href="https://hlive.ovh/painel/pagina/entrar_ar" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:bg-opacity-50 hover:text-gray-200 rounded-lg transition-all duration-300 group">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full mr-3 group-hover:animate-pulse"></div>
+                                Entrar ao vivo                            </a>
+                        </li>
+                                                <li>
+                            <a href="https://hlive.ovh/painel/pagina/presenca" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:bg-opacity-50 hover:text-gray-200 rounded-lg transition-all duration-300 group">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full mr-3 group-hover:animate-pulse"></div>
+                                Gerar Código de Presença                            </a>
+                        </li>
+                                                <li>
+                            <a href="https://hlive.ovh/painel/pagina/horario" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:bg-opacity-50 hover:text-gray-200 rounded-lg transition-all duration-300 group">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full mr-3 group-hover:animate-pulse"></div>
+                                Horários da Rádio                            </a>
+                        </li>
+                                                <li>
+                            <a href="https://hlive.ovh/painel/pagina/pedidos" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:bg-opacity-50 hover:text-gray-200 rounded-lg transition-all duration-300 group">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full mr-3 group-hover:animate-pulse"></div>
+                                Pedidos                            </a>
+                        </li>
+                                                <li>
+                            <a href="https://hlive.ovh/painel/pagina/vinhetas" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:bg-opacity-50 hover:text-gray-200 rounded-lg transition-all duration-300 group">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full mr-3 group-hover:animate-pulse"></div>
+                                Vinhetas                            </a>
+                        </li>
+                                            </ul>
+                </li>
+                
+                <!-- Sair -->
+                <li class="border-t border-gray-600 pt-4 mt-6">
+                    <a href="https://hlive.ovh/painel/deslogar" class="flex items-center px-4 py-3 text-red-400 hover:bg-red-600 hover:bg-opacity-20 hover:text-red-300 rounded-xl transition-all duration-300 group font-medium border border-transparent hover:border-red-500 hover:border-opacity-30">
+                        <div class="w-2 h-2 bg-red-500 rounded-full mr-3 group-hover:animate-pulse"></div>
+                        <span class="ml-1">Sair</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div id="creditoss" class="footer p-4 border-t border-gray-600">
+            <div class="text-center text-xs text-gray-400 space-y-1">
+                <div class="font-semibold text-gray-200">
+                    Habblive Painel 2015 ~ 2025                </div>
+                <div class="text-gray-500">Todos direitos reservados.</div>
+                <div>
+                    Desenvolvido por 
+                    <span class="text-indigo-400 hover:text-indigo-300 cursor-pointer font-medium transition-colors duration-300" onclick="window.open(&#39;http://twitter.com/EaiFavorei&#39;,&#39;_blank&#39;)">Claude IA</span>, 
+                    <span class="text-indigo-400 hover:text-indigo-300 cursor-pointer font-medium transition-colors duration-300" onclick="window.open(&#39;http://twitter.com/Gabrielhsilva13&#39;,&#39;_blank&#39;)">Chatgpt IA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="right" class="relative z-10" style="margin-left: 288px;">
+        <!-- Header/Notification Bar -->
+        <div id="notificacao" class="text-white py-4 px-6 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-3 h-3 bg-green-400 rounded-full mr-3 animate-pulse"></div>
+                    <span class="text-sm font-medium">Sistema Online</span>
+                </div>
+                <div class="text-xs text-gray-300 flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    14/08/2025 10:06                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div id="conteudo" class="p-6 min-h-screen">
+            <div class="max-w-7xl mx-auto">
+                	<div id="diretorio" style="background: url(&#39;assets/img/tema_color_cinza.png"><i class="fa fa-home" aria-hidden="true"></i> Página Inicial</div>
+
+<script>
+$(document).ready(function() {
+    console.log('Inicio.php cargado correctamente - PHP 5.6');
+    
+    // Funcionalidad de vistos
+    $(document).on('click', '#visto .vesto', function(){
+        console.log('Click en vistos');
+        var vistos = $(this).siblings('#vistos');
+        vistos.slideToggle('slow');
+    });
+    
+    // Toggle de avisos
+    $(document).on('click', '#avisos #title', function() {
+        console.log('Click en título de avisos');
+        $('#avisos').toggleClass('collapsed');
+    });
+    
+    // Inicializar avisos colapsados después de un delay
+    setTimeout(function() {
+        $('#avisos').addClass('collapsed');
+        console.log('Avisos inicializados como colapsados');
+    }, 500);
+    
+    // Auto-refresh de la página cada 30 segundos para actualizar datos de radio
+    setTimeout(function() {
+        location.reload();
+    }, 30000);
+});
+</script>
+<style>
+/* Dark Theme Base */
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    color: #f8fafc;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Welcome Section */
+.welcome-section {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+    color: white;
+    padding: 32px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(79, 70, 229, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.welcome-section h2 {
+    margin: 0 0 12px 0;
+    font-size: 32px;
+    font-weight: 800;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: -0.5px;
+}
+
+.welcome-section p {
+    margin: 0;
+    opacity: 0.95;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Dashboard Stats - Glass Morphism Cards */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.02), transparent);
+    pointer-events: none;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stat-card.users {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.stat-card.online {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.15) 100%);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.stat-card.messages {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.15) 100%);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.stat-card.activity {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.15) 100%);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.stat-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card.users .stat-icon {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+}
+
+.stat-card.online .stat-icon {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.stat-card.messages .stat-icon {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+}
+
+.stat-card.activity .stat-icon {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Radio Status - Neumorphism Style */
+.radio-status-section {
+    margin-bottom: 32px;
+}
+
+.radio-status-card {
+    background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+    border-radius: 28px;
+    box-shadow: 
+        20px 20px 60px rgba(0, 0, 0, 0.5),
+        -20px -20px 60px rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+}
+
+.radio-header {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.radio-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(239, 68, 68, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.radio-title h3 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.radio-live {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.radio-live.live {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    animation: blink 1.5s infinite;
+}
+
+.radio-live.offline {
+    background: rgba(75, 85, 99, 0.5);
+    color: #9ca3af;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.7; }
+}
+
+.radio-info {
+    padding: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.radio-info-item {
+    background: rgba(30, 41, 59, 0.5);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.radio-info-item:hover {
+    background: rgba(30, 41, 59, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.radio-info-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.radio-info-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f1f5f9;
+    word-break: break-word;
+}
+
+.radio-music {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.radio-listeners {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.radio-controls {
+    padding: 24px 32px;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.radio-btn {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.radio-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.radio-btn:hover::before {
+    left: 100%;
+}
+
+.radio-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+}
+
+.refresh-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.refresh-btn:hover {
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+/* Avisos Section - Card Stack Style */
+.avisos-section {
+    background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+}
+
+.avisos-header {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    padding: 24px 32px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.avisos-header:hover {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+}
+
+.avisos-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avisos-count {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.avisos-toggle {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.avisos-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.avisos-content.expanded {
+    max-height: 2000px;
+}
+
+.aviso-card {
+    background: rgba(30, 41, 59, 0.3);
+    margin: 20px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.aviso-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.aviso-card:last-child {
+    margin-bottom: 24px;
+}
+
+.aviso-header {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.aviso-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin: 0;
+    flex: 1;
+}
+
+.aviso-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vistos-btn {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.vistos-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.marcar {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.marcar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.aviso-content {
+    padding: 24px;
+}
+
+.aviso-text {
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.aviso-meta {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.aviso-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.author-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vistos-list {
+    display: none;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 16px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideDown 0.3s ease-out;
+}
+
+.vistos-list.visible {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.visto-item {
+    background: rgba(30, 41, 59, 0.5);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 4px 0;
+    color: #cbd5e1;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.visto-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.empty-avisos {
+    padding: 60px 24px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.empty-avisos i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: #4b5563;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .dashboard-container {
+        padding: 16px;
+    }
+    
+    .dashboard-stats {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .radio-info {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-section h2 {
+        font-size: 24px;
+    }
+    
+    .dashboard-stats {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+    }
+    
+    .stat-card {
+        padding: 24px;
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+    
+    .stat-number {
+        font-size: 28px;
+    }
+    
+    .radio-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .radio-controls {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .aviso-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .aviso-actions {
+        align-self: stretch;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .radio-info {
+        padding: 20px;
+    }
+    
+    .avisos-header,
+    .aviso-content {
+        padding: 16px 20px;
+    }
+    
+    .aviso-header {
+        padding: 16px 20px;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-section,
+.stat-card,
+.radio-status-card,
+.avisos-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%);
+}
+</style>
+
+
+<script src="./Radio Habblive - Gerenciador de conteúdo_files/jquery-3.6.0.min.js.download"></script>
+<script>
+$(document).ready(function() {
+    // Toggle avisos section
+    $('.avisos-header').click(function() {
+        var content = $('.avisos-content');
+        var toggle = $('.avisos-toggle');
+        
+        if (content.hasClass('expanded')) {
+            content.removeClass('expanded');
+            toggle.text('Clique para expandir');
+        } else {
+            content.addClass('expanded');
+            toggle.text('Clique para recolher');
+        }
+    });
+    
+    // Toggle vistos list
+    $('.vistos-btn').click(function(e) {
+        e.stopPropagation();
+        var vistosDiv = $(this).closest('.aviso-card').find('.vistos-list');
+        vistosDiv.toggleClass('visible');
+    });
+    
+    // Auto-expand avisos if there are unread ones
+        
+    // Smooth hover effects
+    $('.stat-card, .aviso-card').hover(
+        function() {
+            $(this).addClass('hover');
+        },
+        function() {
+            $(this).removeClass('hover');
+        }
+    );
+});
+</script>
+
+<div class="dashboard-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <h2>¡Bienvenido(a), Michael!</h2>
+        <p>Seja bem-vindo(a) ao Painel de Gerenciamento da Rádio Habblive.</p>
+    </div>
+
+    <!-- Dashboard Stats -->
+    <div class="dashboard-stats">
+        <div class="stat-card users">
+            <div class="stat-icon">
+                <i class="fa fa-users"></i>
+            </div>
+            <div class="stat-number">63</div>
+            <div class="stat-label">Total de Usuários</div>
+        </div>
+        
+        <div class="stat-card online">
+            <div class="stat-icon">
+                <i class="fa fa-headphones"></i>
+            </div>
+            <div class="stat-number">59</div>
+            <div class="stat-label">Ouvintes da Rádio</div>
+        </div>
+        
+        <div class="stat-card messages">
+            <div class="stat-icon">
+                <i class="fa fa-bullhorn"></i>
+            </div>
+            <div class="stat-number">0</div>
+            <div class="stat-label">Avisos Não Lidos</div>
+        </div>
+        
+        <div class="stat-card activity">
+            <div class="stat-icon">
+                <i class="fa fa-clock-o"></i>
+            </div>
+            <div class="stat-number">10:06</div>
+            <div class="stat-label">Último Acesso</div>
+        </div>
+    </div>
+
+    <!-- Radio Status Section -->
+    <div class="radio-status-section">
+        <div class="radio-status-card">
+            <div class="radio-header">
+                <div class="radio-icon">
+                    <i class="fa fa-microphone"></i>
+                </div>
+                <div class="radio-title">
+                    <h3>📻 Status da Rádio Habblive</h3>
+                    <span class="radio-live live">
+                        🔴 AO VIVO                    </span>
+                </div>
+            </div>
+            
+            <div class="radio-info">
+                <div class="radio-info-item">
+                    <div class="radio-info-label">🎙️ Locutor:</div>
+                    <div class="radio-info-value"> Radio Habblive</div>
+                </div>
+                
+                <div class="radio-info-item">
+                    <div class="radio-info-label">📺 Programa:</div>
+                    <div class="radio-info-value"> </div>
+                </div>
+                
+                <div class="radio-info-item">
+                    <div class="radio-info-label">🎵 Tocando agora:</div>
+                    <div class="radio-info-value radio-music">MAROON 5 - MEMORIES (ELIJAH HILL REMIX)
+</div>
+                </div>
+                
+                <div class="radio-info-item">
+                    <div class="radio-info-label">👥 Ouvintes:</div>
+                    <div class="radio-info-value radio-listeners">59 conectados</div>
+                </div>
+            </div>
+            
+            <div class="radio-controls">
+                <button onclick="window.open(&#39;https://sonicpanel.oficialserver.com/8342/;&#39;, &#39;_blank&#39;)" class="radio-btn listen-btn">
+                    <i class="fa fa-play"></i> Ouvir Agora
+                </button>
+                <button onclick="location.reload()" class="radio-btn refresh-btn">
+                    <i class="fa fa-refresh"></i> Atualizar Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Avisos Section -->
+    <div class="avisos-section">
+        <div class="avisos-header">
+            <div class="avisos-title">
+                📢 Avisos do Sistema
+                <span class="avisos-count">1</span>
+            </div>
+            <div class="avisos-toggle">Clique para expandir</div>
+        </div>
+        
+        <div class="avisos-content">
+                        <div class="aviso-card">
+                <div class="aviso-header">
+                    <h4 class="aviso-title">Bem-vindo(a)!</h4>
+                    <div class="aviso-actions">
+                        <button class="vistos-btn">
+                            👥 <span>Vistos</span>
+                        </button>
+                        <div class="marcar" style="opacity: 0.5; background: #9ca3af !important; cursor: default;">✓ Lido</div>                    </div>
+                </div>
+                
+                <div class="aviso-content">
+                    <div class="aviso-text">
+                        <p>&nbsp;</p><br>
+<br>
+<p style="text-align:center"><img alt="" src="./Radio Habblive - Gerenciador de conteúdo_files/PQ9pS7K"><img alt="" src="./Radio Habblive - Gerenciador de conteúdo_files/PQ9pS7K__"><img alt="" src="./Radio Habblive - Gerenciador de conteúdo_files/IbWuLjk.png"></p><br>
+<br>
+<p style="text-align:center">&nbsp;</p><br>
+<br>
+<p style="text-align:center"><span style="font-size:14px"><strong>Seja bem-vindo(a) ao Painel de Gerenciamento da Rádio Habblive.</strong></span></p><br>
+<br>
+<p style="text-align:center">&nbsp;</p><br>
+<br>
+<p>&nbsp;</p><br>
+<br>
+<p style="text-align:center">&nbsp;</p><br>
+<br>
+<p style="text-align:center">&nbsp;</p><br>
+<br>
+<p style="text-align:center">&nbsp;</p><br>
+<br>
+<p style="text-align:center">&nbsp;</p><br>
+<br>
+<p style="text-align:right"><span style="color:#008000"><span style="font-size:14px"><em><strong>Atenciosamente, equipe Rádio Habblive.</strong></em></span></span></p><br>
+                    </div>
+                    
+                    <div class="aviso-meta">
+                        <div class="aviso-author">
+                            <div class="author-avatar">
+                                M                            </div>
+                            <span>
+                                <i class="fa fa-user"></i>
+                                Postado por Millien                            </span>
+                        </div>
+                        <span>•</span>
+                        <span>
+                            <i class="fa fa-clock-o"></i>
+                            05/04/2025 - 01:08                        </span>
+                    </div>
+                </div>
+                
+                <div class="vistos-list">
+                                                <div class="visto-item">
+                                <div class="visto-avatar">
+                                    M                                </div>
+                                <span>Millien</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    G                                </div>
+                                <span>Gameplaypi</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    S                                </div>
+                                <span>SailorMoon</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    V                                </div>
+                                <span>victor24569.</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    W                                </div>
+                                <span>Wagner</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    B                                </div>
+                                <span>Brunao</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    S                                </div>
+                                <span>Sarluni</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    G                                </div>
+                                <span>GM</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    F                                </div>
+                                <span>fantauva</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    W                                </div>
+                                <span>winchestergls</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    M                                </div>
+                                <span>manodods</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    R                                </div>
+                                <span>r4ces</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    A                                </div>
+                                <span>adfeio</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    U                                </div>
+                                <span>Uisk</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    L                                </div>
+                                <span>LokaMuller</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    V                                </div>
+                                <span>Victor.M</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    W                                </div>
+                                <span>Wake</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    R                                </div>
+                                <span>RadioHabblive</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    V                                </div>
+                                <span>ViniciusHP</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    L                                </div>
+                                <span>Love</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    V                                </div>
+                                <span>victorm</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    V                                </div>
+                                <span>Victor24569</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    0                                </div>
+                                <span>0darkrabbit0</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    N                                </div>
+                                <span>nMaria</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    Y                                </div>
+                                <span>Yuno</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    M                                </div>
+                                <span>Michael</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    L                                </div>
+                                <span>Lucas</span>
+                            </div>
+                                                    <div class="visto-item">
+                                <div class="visto-avatar">
+                                    P                                </div>
+                                <span>pabloruan770</span>
+                            </div>
+                                        </div>
+            </div>
+                    </div>
+    </div>
+</div>            </div>
+        </div>
+    </div>
+
+    <!-- Mobile overlay -->
+    <div class="md:hidden fixed inset-0 bg-black bg-opacity-70 z-30 opacity-0 pointer-events-none transition-opacity duration-300 mobile-menu-overlay"></div>
+
+    <script>
+        CKEDITOR.replace('ckeditor');
+        
+        // Funcionalidad de avisos colapsables
+        $(function() {
+            // Toggle de avisos
+            $('#avisos #title').click(function() {
+                $('#avisos').toggleClass('collapsed');
+            });
+            
+            // Menú desplegable original
+            $('#nav .menu > li > a').click(function(){
+                var submenu = $(this).next('ul.submenu');
+                var icon = $(this).find('i.fa-chevron-down');
+                
+                $('.submenu').not(submenu).slideUp('slow');
+                $('.fa-chevron-down').not(icon).removeClass('rotate-180');
+                
+                $(submenu).slideToggle('slow');
+                $(icon).toggleClass('rotate-180');
+            });
+            
+            // Funcionalidad original de vistos
+            $('#visto .vesto').click(function(){
+                var vistos = $(this).next().next('#vistos');
+                $(vistos).slideToggle('slow');
+            });
+            
+            // Mobile menu
+            $('.mobile-menu-overlay').click(function() {
+                document.body.classList.remove('mobile-menu-open');
+            });
+            
+            // Inicializar avisos colapsados - con delay para asegurar que el DOM esté listo
+            setTimeout(function() {
+                $('#avisos').addClass('collapsed');
+            }, 100);
+        });
+        
+        // Mobile menu styles
+        document.addEventListener('DOMContentLoaded', function() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .mobile-menu-open .mobile-menu-overlay {
+                    opacity: 1;
+                    pointer-events: auto;
+                }
+                .rotate-180 {
+                    transform: rotate(180deg);
+                }
+                .fa-chevron-down {
+                    transition: transform 0.2s ease;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+
+</body></html>

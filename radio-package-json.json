@@ -1,0 +1,30 @@
+{
+  "name": "radio-habblive-player",
+  "version": "1.0.0",
+  "description": "Player externo para Rádio Habblive com backend serverless",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod",
+    "test": "node test-api.js"
+  },
+  "keywords": [
+    "radio",
+    "streaming",
+    "shoutcast",
+    "habblive",
+    "player"
+  ],
+  "author": "Habblive Team",
+  "license": "MIT",
+  "dependencies": {
+    "node-fetch": "^2.6.7",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "vercel": "^32.0.0"
+  },
+  "engines": {
+    "node": ">=14.x"
+  }
+}
